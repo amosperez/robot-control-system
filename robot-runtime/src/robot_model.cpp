@@ -15,6 +15,10 @@ std::string RobotModel::getName() {
     return name_;
 }
 
+RobotState RobotModel::getState() {
+    return state_;
+}
+
 double RobotModel::getCurrentXPosition() {
     return current_x_position_;
 };
@@ -31,11 +35,11 @@ void RobotModel::setTargetXPosition(const double target_x_position) {
     target_x_position_ = target_x_position;
 };
 
-void RobotModel::handleCommand(const char* command_buffer) {
-    if (strcmp(command_buffer, "") == 0) {
+void RobotModel::handleMessage(std::string& buffer) {
+    if (buffer.compare("") == 0) {
         return;
     }
-    else if (strcmp(command_buffer, "stop") == 0) {
+    else if (buffer.compare("stop") == 0) {
         if (RobotModel::state_ == RobotState::Paused) {
             RobotModel::state_ = RobotState::Idle;
         }
@@ -43,7 +47,7 @@ void RobotModel::handleCommand(const char* command_buffer) {
             RobotModel::state_ = RobotState::Idle;
         }
     }
-    else if (strcmp(command_buffer, "move") == 0) {
+    else if (buffer.compare("move") == 0) {
         if (RobotModel::state_ == RobotState::Idle) {
             RobotModel::state_ = RobotState::Running;
         }
@@ -51,12 +55,12 @@ void RobotModel::handleCommand(const char* command_buffer) {
             RobotModel::state_ = RobotState::Running;
         }
     }
-    else if (strcmp(command_buffer, "pause") == 0) {
+    else if (buffer.compare("pause") == 0) {
         if (RobotModel::state_ == RobotState::Running) {
             RobotModel::state_ = RobotState::Paused;
         }
     }
-    else if (strcmp(command_buffer, "resume") == 0) {
+    else if (buffer.compare("resume") == 0) {
         if (RobotModel::state_ == RobotState::Paused) {
             RobotModel::state_ = RobotState::Running;
         }

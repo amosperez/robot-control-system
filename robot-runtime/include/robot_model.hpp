@@ -13,6 +13,7 @@ class RobotModel {
 
         int getId();
         std::string getName();
+        RobotState getState();
         void setName();
 
         double getCurrentXPosition();
@@ -21,7 +22,7 @@ class RobotModel {
         double getTargetXPosition();
         void setTargetXPosition(double target_x_position);
 
-        void handleCommand(const char* command_buffer);
+        void handleMessage(std::string& buffer);
         void update();
 
     private:
